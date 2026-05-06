@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="image/i.jpg">
+</head>
+<body>
+    <nav class="navbar">
+       <image src="image/i.jpg" alt="ShopCart Logo" class="logo">
+        <!-- Hamburger Menu 
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>-->
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="#">About Us</a>
+            <a href="category.html">Category</a>
+            <a href="#">Contact</a> 
+        </div>
+         <div class="icon search">
+              <input type="text" id="searchInput"  placeholder="Search products...">
+              <button><i class="fas fa-search"></i></button>
+          </div>
+          <div class="icon">
+              <i class="fas fa-shopping-cart" onclick="
+                window.location.href = 'cart.html';"></i>
+              <span id="cartCount">0</span>
+          </div>
+         
+          <div class="icon user" >
+              <i class="fas fa-user" onclick="window.location.href = 'login.html';"></i> 
+          </div>
+          
+
+                        
+    </nav>
+<div style="padding: 20px; text-align: left;">
+    <i class="fas fa-house" onclick="goHome()"></i>
+
+</div>
+    <div class="container">
+        <h2 class="text">Category Page</h2>
+        <p>This is where the category details will be displayed.</p>        
+    </div>
+    <div id="categoryDetails">
+        <!-- Category details will be rendered here -->
+        <p>Category details will be displayed here.</p>
+    </div>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <h3>ShopCart</h3>
+      <p>Your one-stop shop for the best products at unbeatable prices.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-box">
+      <h3>Support</h3>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Help</a>
+    </div>
+
+<!-- Social -->
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <div class="social">
+        <a href="https://www.facebook.com"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.youtube.com  "><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ShopCart. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+<script src="script.js"></script>
+</html>

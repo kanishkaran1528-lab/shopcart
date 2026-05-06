@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="shortcut icon" type="image/x-icon" href="image/i.jpg">
+<title>Checkout</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+    html{
+    scroll-behavior: smooth;
+    }
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #f4f4f4, #95eaf8);
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+
+.total {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+#qrBox {
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }   
+    button {
+        padding: 10px;
+    }
+    input, textarea {
+        padding: 6px;
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div><i class="fas fa-shopping-cart" onclick="window.location.href='cart.html'"></i></div>
+<h1>Checkout</h1>
+
+<div id="summary">
+    <h2>Order Summary</h2>
+</div>
+
+<h2>Customer Details</h2>
+
+<form id="form">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <textarea id="address" placeholder="Address" required></textarea>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <button type="submit">Pay with Razorpay</button>
+</form>
+
+<button onclick="generateQR()">Pay via UPI QR</button>
+
+<div id="qrBox"></div>
+
+</div>
+
+<script>
+
+// 🔹 Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const summary = document.getElementById("summary");
+let total = 0;
+
+if (cart.length === 0) {
+    summary.innerHTML += "<p>Your cart is empty</p>";
+} else {
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+            <span>${item.name} (x${item.quantity})</span>
+            <span>₹${item.price * item.quantity}</span>
+        `;
+        summary.appendChild(div);
+    });
+
+    const totalDiv = document.createElement("div");
+    totalDiv.className = "item total";
+    totalDiv.innerHTML = `<span>Total</span><span>₹${total.toFixed(2)}</span>`;
+    summary.appendChild(totalDiv);
+}
+
+// 🔹 Razorpay Payment
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (total === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    var options = {
+        "key": "rzp_test_SgUbKbDjGTGzzW", 
+        "amount": total * 100,
+        "currency": "INR",
+        "name": "ShopCart",
+        "description": "Order Payment",
+        "handler": function (response){
+            alert("Payment Successful!");
+            localStorage.removeItem("cart");
+        },
+        "prefill": {
+            "name": document.getElementById("name").value,
+            "email": document.getElementById("email").value,
+            "contact": document.getElementById("phone").value
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+});
+
+// 🔹 Generate UPI QR Code
+function generateQR() {
+
+    if (total === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    const name = document.getElementById("name").value || "Customer";
+
+    const upiID = "kanishsekar1528@okicici"; // 🔥 Replace with your UPI ID
+    const upiLink = `upi://pay?pa=${upiID}&pn=${name}&am=${total}&cu=INR`;
+
+    const qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiLink)}`;
+
+    document.getElementById("qrBox").innerHTML = `
+        <h3>Scan & Pay</h3>
+        <img src="${qrURL}" />
+        <p>Amount: ₹${total}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

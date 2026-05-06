@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Card */
+.container {
+    background: #fff;
+    padding: 30px;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Title */
+.container h1 {
+    margin-bottom: 10px;
+    color: #616161;
+}
+
+/* Input group */
+.input-group {
+    position: relative;
+    margin: 15px 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 40px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.input-group i {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #888;
+}
+
+/* Button */
+.btn {
+    width: 40%;
+    padding: 12px;
+    background: #03caf7;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0dbaf9;
+}
+
+/* Divider */
+.divider {
+    margin: 20px 0;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Google button alignment */
+.g_id_signin {
+    display: flex;
+    justify-content: center;
+}
+
+/* Link */
+.link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.link a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+/* Input focus effect */
+.input-group input:focus {
+    border-color: #74ebd5;
+    outline: none;
+    box-shadow: 0 0 5px rgba(116,235,213,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Welcome Back</h1>
+    <p>Login to your account</p>
+
+    <form onsubmit="login(event)">
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" id="username" placeholder="Email or Username" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="password" placeholder="Password">
+        </div>
+
+        <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <!-- Google Sign In -->
+    <div id="g_id_onload"
+        data-client_id="YOUR_CLIENT_ID"
+        data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin" data-type="standard"></div>
+
+    <div class="link">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+    </div>
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (!user || !pass) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    alert("Login successful!");
+    window.location.href = "index.html";
+}
+
+function handleCredentialResponse(response) {
+    console.log("Google Token:", response.credential);
+    alert("Google login successful!");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+
+</html>
+
+

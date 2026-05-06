@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Card */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+input {
+    width: 100px 200px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+
+
+}
+
+/* Button */
+.btn {
+    width: 40% ;
+    padding: 12px;
+    background: #02a4f5;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1dd4fd;
+}
+
+/* Divider */
+.divider {
+    margin: 20px 0;
+    font-size: 14px;
+    color: #888;
+}
+
+/* Google Button */
+.google-btn {
+    width: 40% auto;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+    transition: 0.3s;
+}
+
+.google-btn:hover {
+    background: #f1f1f1;
+}
+
+.g_id_signin {
+    display: flex;
+    justify-content: center;
+}
+.google-btn i {
+    color: #db4437;
+    margin-right: 8px;
+}
+.link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+.link a {
+    color: #0264f7;
+    text-decoration: none;
+}
+.link a:hover {
+    text-decoration: underline;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sign Up</h1>
+    <p>Create your account</p>
+
+    <form onsubmit="handleSignup(event)">
+        <input type="text" id="username" placeholder="Email or Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <button class="btn" type="submit">Sign Up</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div id="g_id_onload"
+     data-client_id="YOUR_CLIENT_ID"
+     data-callback="handleCredentialResponse">
+</div>
+
+<div class="g_id_signin" data-type="standard"></div>
+<div class="link">
+    Already have an account? <a href="login.html">Login here</a>
+</div>
+
+
+<script>
+function handleSignup(event) {
+    event.preventDefault();
+
+    const email = document.querySelector("#username").value;
+    const password = document.querySelector("#password").value;
+
+    if (!email || !password) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    alert("Signup successful!");
+    window.location.href = "login.html";
+}
+
+function handleCredentialResponse(response) {
+    console.log("Encoded JWT ID token:", response.credential);
+    alert("Google login successful!");
+}
+</script>
+
+</body>
+</html>

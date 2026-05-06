@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="image/l.jpg">
+</head>
+<body>
+    <nav class="navbar">
+       <img src="image/l.jpg" alt="ShopCart Logo" class="logo">
+         <!--Hamburger Menu-->
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+            
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="category.html">Category</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a> 
+        </div>
+         <div class="icon search">
+              <input type="text" id="searchInput"  placeholder="Search products...">
+              <button><i class="fas fa-search"></i></button>
+          </div>
+          <div class="icon">
+              <i class="fas fa-shopping-cart" onclick="
+                window.location.href = 'cart.html';"></i>
+              <span id="cartCount">0</span>
+              
+          </div>
+         <div class="icon">
+              <i class="fas fa-user" onclick="
+                window.location.href = 'login.html';"></i>
+          </div>
+        
+          
+                        
+    </nav>
+    <div class="sidenavbar">
+      <div class="sidenavlinks">
+      <a href ="Home">Home</a>
+      <a href="product.html">Products</a>
+      <a href="category.html">Category</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <div class="imagebanner">
+      <img src="image/banner.jpg" alt="ShopCart Banner" onclick="window.location.href='product.html'">
+    </div>
+    
+<div class="container">
+  <h2 class="text">Featured Products</h2>
+
+  <div class="slider">
+    <button class="prev">&#10094;</button>
+
+    <div class="slides">
+      <div class="product">
+        <span class="badge">Sale</span>
+        <img src="image/headphone.jpg">
+        <h3>Headphones</h3>
+        <p class="price">₹1</p>
+        <button onclick="addToCart('Headphones', 1)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <span class="badge new">New</span>
+        <img src="image/shoe.jpg">
+        <h3>Sneakers</h3>
+        <p class="price">₹1</p>
+        <button onclick="addToCart('Sneakers', 1)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/watch.jpg">
+        <h3>Smart Watch</h3>
+        <p class="price">₹1200.00</p>
+        <button onclick="addToCart('Smart Watch', 1200.00)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/bag.jepg.webp">
+        <h3>Backpack</h3>
+        <p class="price">₹850.00</p>
+        <button onclick="addToCart('Backpack', 850.00)" class="cart">Add to Cart</button>
+      </div>
+       <div class="product">
+        <span class="badge end">Discount</span>
+        <img src="image/buds.jpg">
+        <h3>Wireless Earbuds</h3>
+        <p class="price">₹950.89</p>
+        <button onclick="addToCart('Wireless Earbuds', 950.89)" class="cart">Add to Cart</button>
+      </div>
+        <div class="product">
+        <span class="badge">Discount</span>
+        <img src="image/l.jpg">
+        <h3>Category</h3>
+        <button onclick="window.location.href = 'product.html';" class="cart"> View all</button>
+        
+      </div>
+      
+
+    </div>
+
+    <button class="next">&#10095;</button>
+  </div>
+<h2 class="text">Art Supplies</h2>
+  <div class="slider">
+    <button class="prev">&#10094;</button>
+
+    <div class="slides">
+      <div class="product">
+        <span class="badge">Sale</span>
+        <img src="image/brush.jpg" alt="Paint Brush set" >
+        <h3>Paint Brush set</h3>
+        <p class="price">₹800</p>
+        <button onclick="addToCart('Paint Brush set', 800)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <span class="badge new">New</span>
+        <img src="image/stand.jpg" alt="Canvas Stand">
+        <h3>Canvas Stand</h3>
+        <p class="price">₹639.99</p>
+        <button onclick="addToCart('Canvas Stand', 639.99)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/oil.jpg" alt="oil paint set">
+        <h3>oil paint set</h3>
+        <p class="price">₹1000.00</p>
+        <button onclick="addToCart('oil paint set', 1000.00)" class="cart">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="image/book.jpg" alt="Sketchbook">
+        <h3>Sketchbook</h3>
+        <p class="price">₹890.00</p>
+        <button onclick="addToCart('Sketchbook', 890.00)" class="cart">Add to Cart</button>
+      </div>
+       <div class="product">
+        <span class="badge end">Discount</span>
+        <img src="image/water.jpg" alt="Watercolor set">
+        <h3>Watercolor set</h3>
+        <p class="price">₹999.99</p>
+        <button onclick="addToCart('Watercolor set', 999.99)" class="cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <span class="badge">Discount</span>
+        <img src="image/l.jpg">
+        <h3>Category</h3>
+        <button href="product.html" class="cart"> View all</button>
+        
+      </div>
+    </div>
+      
+     
+
+    <button class="next">&#10095;</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <h3>ShopCart</h3>
+      <p>Your one-stop shop for the best products at unbeatable prices.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-box">
+      <h3>Support</h3>
+      <a href="#">FAQ</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Help</a>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <div class="social">
+        <a href="https://www.facebook.com"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.youtube.com  "><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ShopCart. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+    
+</body>
+</html>

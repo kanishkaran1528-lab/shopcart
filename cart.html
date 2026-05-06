@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart Page</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="shortcut icon" type="image/x-icon" href="image/i.jpg">
+
+  <style>
+  html{
+    scroll-behavior: smooth;
+}
+ 
+
+
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #f4f4f4, #e8f8f8)
+}
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header i {
+      cursor: pointer;
+      font-size: 20px;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .header i:hover {
+      color: #00bcd4;
+      transform: scale(1.1);
+    }
+
+    /* Cart container */
+    #cartContainer {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* Cart item */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 20px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .cart-item span {
+      font-size: 16px;
+    }
+
+    /* Remove button */
+    .cart-item button {
+      background: linear-gradient(135deg, #ff4d4d, #e60000);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .cart-item button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+    }
+
+    /* Summary */
+    .summary {
+      max-width: 800px;
+      margin: 25px auto;
+      padding: 15px 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    /* Empty cart */
+    .empty {
+      text-align: center;
+      font-size: 18px;
+      color: #777;
+      margin-top: 40px;
+    }
+    /* Checkout button */
+    .btn {
+        display: block;
+        margin: 30px auto;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #28a745, #218838);
+        color: white;
+        border: none;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        }   
+    .btn:hover {
+        background: linear-gradient(135deg, #218838, #1e7e34);
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(33, 120, 56, 0.3);
+    }
+
+    .footer {
+  background: #2a2a2a;
+  color: #fff;
+  padding: 40px 20px 10px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-box {
+  width: 200px;
+}
+
+.footer-box h3 {
+  margin-bottom: 15px;
+  color: #00c896;
+}
+
+.footer-box p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-box a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer-box a:hover {
+  color: #00c896;
+}
+
+/* Social icons */
+.social a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  color: #00c896;
+}
+.text{
+  font-size: 30px;
+  color: #333;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-box {
+    width: 100%;
+  }
+}
+ 
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <i class="fas fa-house" onclick="goHome()"></i>
+
+   <div style="display:flex; justify-content:space-between; align-items:center;">
+  
+  <h1>Your Cart <i onclick="window.location.href='cart.html'" class="fas fa-shopping-cart"></i></h1>
+</div>
+
+    <i class="fas fa-trash" onclick="clearCart()"></i>
+  </div>
+
+  <!-- CART ITEMS -->
+  <div id="cartContainer"></div>
+
+  <!-- SUMMARY -->
+  <div class="summary" id="summary"></div>
+
+  <!--checkout button-->
+  <button class="btn" onclick="checkout()">Checkout</button>
+
+  <footer class="footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <h3>ShopCart</h3>
+      <p>Your one-stop shop for the best products at unbeatable prices.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-box">
+      <h3>Support</h3>
+      <a href="index.html">FAQ</a>
+      <a href="product.html">Shipping</a>
+      <a href="index.html">Returns</a>
+      <a href="index.html">Help</a>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <div class="social">
+        <a href="https://www.facebook.com"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.youtube.com  "><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ShopCart. All rights reserved.</p>
+  </div>
+</footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
